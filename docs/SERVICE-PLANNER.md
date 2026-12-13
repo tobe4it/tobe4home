@@ -98,6 +98,52 @@ Daher ist der anschließende Browseraufruf samt RTE-Test ein eigenes
 Abnahme-Gate. Auf `Form not found` keinesfalls mit Container-Neuanlage,
 MariaDB-Reset oder allgemeinem `chmod -R` reagieren.
 
+## Historischer Live-Nachweis und Übergabe (geprüft 13.12.2026)
+
+**Belegte Durchführung auf CT1001, 28.10.2026:**
+- Der erste Installer-Preview meldete `CONTROLLER_IDENTITY_VERIFIED`
+  und `PREVIEW_ONLY=YES`; `--apply` wurde mit `PLAN 1001`
+  ausdrücklich bestätigt.
+- Der Betreiberlauf meldete für die beiden neuen Assets
+  `TOBE4HOME_PLANNER_CREATED`, `TOBE4HOME_PLANNER_READY=YES`,
+  `MODE=PREVIEW_ONLY`, `LLM_CONNECTED=NO`, `PROXMOX_CHANGES=0`.
+  Das belegt einen Dateiimport und einen Service-Healthcheck, **keinen**
+  erfolgreich ausgeführten Dienstplanungsauftrag.
+- Ein danach vorgelegter RTE-Job mit `ok=6 changed=0 failed=0`
+  gehörte zum **alten** Formular `tobe4home Start`
+  (Play `unverbindlicher Erstüberblick`), nicht zum Dienstplaner.
+- Der Browser zeigte `Form not found`. Ursache: unzulässige
+  `textarea`-Eigenschaften `minLength` und `maxLength`.
+  Die Korrektur samt auf das exakte erste Git-Blob beschränktem
+  Upgrade-Mechanismus wurde eingecheckt und in GitHub CI getestet.
+  **Ein erfolgreicher erneuter Betreiber-Apply, Browseraufruf und
+  RTE-Test des korrigierten Dienstplaners ist hier nicht belegt.**
+
+**Spätere getrennte Arbeit:** Ein eigener lokaler Chat-MVP wurde am
+30.10.2026 nach einer Korrektur der Verzeichnisrechte auf demselben
+CT1001 laut Betreiberprotokoll erfolgreich als `tb4h-chat`
+gestartet (`TOBE4HOME_CHAT_RUNNING=YES`, systemd active,
+`/api/status` erreichbar). Der MVP bleibt *loopback-only*,
+`READ_ONLY_PREVIEW` und hatte **noch keinen konfigurierten LLM**.
+Er bestätigt weder den Dienstplaner-RTE noch Playbook-Generierung.
+Siehe [CHAT-MVP.md](CHAT-MVP.md) und
+[REBOOTSTRAP-CHAT-FIRST.md](REBOOTSTRAP-CHAT-FIRST.md).
+
+**Offene Abnahme:** Korrigiertes Formular im Browser öffnen,
+einen Auftrag auf dem vorgesehenen RTE ausführen, `changed=0`
+prüfen und den tatsächlichen Jobnachweis dokumentieren.
+Modell-/Chat-Anbindung, versionierte Playbook-Erzeugung,
+Proxmox-Freigabe/Executor, Backup/Restore und produktive
+Bereitstellung bleiben eigenständige Entwicklungs- und
+Genehmigungsgates. **CT1001 nicht neu installieren oder löschen.**
+
+**Chat-Löschübergabe:** Dieser Verlauf dokumentiert erfolgreiches
+read-only Onboarding, initialen Dienstplaner-Dateiimport und die
+Fehlerdiagnose; den fehlenden Live-Nachtest niemals stillschweigend
+als PASS verbuchen. Die Wiederaufnahme erfolgt über den hier
+verlinkten Entwicklungszweig/PR #1 und die genannten Dokumente,
+nicht durch Nachspielen alter Konsolenbefehle.
+
 ## Akzeptanzprüfung
 
 1. Read-only-Vorschau zeigt `PREVIEW_ONLY=YES`.
