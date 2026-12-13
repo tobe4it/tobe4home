@@ -1,7 +1,9 @@
 # tobe4home: nächster Bootstrap – Dienstplanung (CT1001)
 
-Stand: 28.10.2026. Ausschließlich Entwicklungszweig, nicht als stabile
-Veröffentlichung oder durchgeführter Live-Test zu verstehen.
+Ursprünglicher Entwicklungsstand: 28.10.2026. Ausschließlich
+Entwicklungszweig, keine stabile Veröffentlichung. Tatsächliche
+Betreiber-Livebelege und noch offene Tests stehen im Abschnitt
+„Historischer Live-Nachweis und Übergabe (geprüft 13.12.2026)“.
 
 ## Ziel und Grenzen
 
