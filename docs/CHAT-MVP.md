@@ -93,6 +93,30 @@ an incomplete first installation without resetting AnsibleForms, MariaDB,
 or CT1001. If it still fails, provide the bounded unit status/journal output
 rather than attempting broad `chmod -R` or disabling service isolation.
 
+## Betreiber-Liveabnahme und Grenzen (30.10.2026)
+
+Nach dem ersten fehlgeschlagenen `--apply` (systemd
+`200/CHDIR` infolge zu restriktiv angelegter Verzeichnisse)
+wurde der gezielt korrigierte Installer erneut auf dem
+**bestehenden** CT1001 ausgeführt. Die vom Betreiber gemeldeten
+Belege lauteten: `TOBE4HOME_CHAT_RUNNING=YES`, systemd
+`active`, `/api/status` erreichbar, `READ_ONLY_PREVIEW`.
+Der Chat-MVP war zu diesem Zeitpunkt **ohne konfigurierten LLM**.
+Damit sind Dienststart und Loopback-API belegt, **nicht** ein
+erfolgreicher Modell-Dialog, ein Benutzerlogin über AnsibleForms,
+ein generiertes Ansible-Playbook oder eine Proxmox-Provisionierung.
+
+Die Ausführung erfolgte gesondert vom Dienstplaner; dessen
+anfänglicher Dateiimport am 28.10.2026 und die anschließend
+gefundene Formularschema-Korrektur sind in
+[SERVICE-PLANNER.md](SERVICE-PLANNER.md) mit explizit offenem
+Browser-/RTE-Abnahmetest dokumentiert.
+
+Keine Berechtigung zum Reset des Controllers, zum Öffnen von
+Port 8765 im LAN oder zum Einschalten eines Exekutors folgt aus
+diesem Livebefund. Für eine erneute Abnahme zunächst den aktuellen
+Systemzustand unabhängig verifizieren.
+
 ## Remaining gates
 
 This MVP does **not** generate or persist Ansible playbooks, run CI/PR workflows, provision Proxmox guests, discover services inside existing LXC, or approve/execute changes. Those capabilities remain documented in [ADR-003](ADR-003-LLM-CHAT-FIRST-PLATFORM.md) and GitHub Issue #4. The safe reinstall decision and external backup gates remain in [REBOOTSTRAP-CHAT-FIRST](REBOOTSTRAP-CHAT-FIRST.md).
